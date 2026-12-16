@@ -8,6 +8,10 @@ export interface VisitStore {
 
 export async function connectVisitStore(databaseUrl: string): Promise<VisitStore> {
   const pool = new Pool({ connectionString: databaseUrl, max: 5, connectionTimeoutMillis: 5000 });
+  // An idle connection can drop (for example when PostgreSQL restarts); report it instead of crashing.
+  pool.on('error', (error) => {
+    console.error(`Database connection error: ${error.message}`);
+  });
   await pool.query(
     'CREATE TABLE IF NOT EXISTS visits (id BIGSERIAL PRIMARY KEY, visited_at TIMESTAMPTZ NOT NULL DEFAULT now())',
   );

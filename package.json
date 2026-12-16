@@ -1,0 +1,26 @@
+{
+  "name": "devops-assessment-app",
+  "version": "1.0.0",
+  "description": "A small Node.js web service to deploy for the DevOps assessment.",
+  "private": true,
+  "license": "MIT",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "npm run build && node --test dist/config.test.js dist/app.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.15.0",
+    "typescript": "^5.8.0"
+  }
+}
